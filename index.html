@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WhatsApp Bestie Wrapped 2026 — Fa 🔗 &amp; zdrm15</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #09090b;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: #050507;
+      font-family: 'Inter', sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    /* Grain texture overlay */
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+
+    /* Springy Slide Entrance Animations */
+    @keyframes springIn {
+      0% { opacity: 0; transform: translateY(28px) scale(0.94); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(16px, -20px) rotate(8deg) scale(1.06); }
+    }
+    @keyframes floatEmoji {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.12); }
+    }
+    @keyframes barGrow {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .slide-active .anim-1 { animation: springIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+    .slide-active .anim-2 { animation: springIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.13s both; }
+    .slide-active .anim-3 { animation: springIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
+    .slide-active .anim-4 { animation: springIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.31s both; }
+    .slide-active .anim-5 { animation: springIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }
+
+    .blob-float { animation: floatSlow 9s ease-in-out infinite; }
+    .blob-pulse { animation: pulseGlow 6s ease-in-out infinite; }
+    .emoji-float { animation: floatEmoji 3.2s ease-in-out infinite; }
+    .spin-slow { animation: spinSlow 18s linear infinite; }
+
+    .bar-fill {
+      transform-origin: left center;
+      animation: barGrow 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    }
+
+    /* Equalizer bars */
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: #fde047;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s ease-in-out 0.0s infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out 0.15s infinite; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.65s ease-in-out 0.3s infinite; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.5s ease-in-out 0.1s infinite; }
+
+    .slide-scroll::-webkit-scrollbar { width: 0px; height: 0px; }
+
+    /* Glassmorphism cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+    .glass-dark {
+      background: rgba(10, 10, 14, 0.48);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Slide themes */
+    .theme-0 { background: radial-gradient(circle at 15% 15%, #ff2e93 0%, #6b21a8 44%, #0f172a 100%); }
+    .theme-1 { background: radial-gradient(circle at 85% 20%, #10b981 0%, #065f46 44%, #09090b 100%); }
+    .theme-2 { background: radial-gradient(circle at 20% 80%, #f97316 0%, #be185d 48%, #18181b 100%); }
+    .theme-3 { background: radial-gradient(circle at 80% 15%, #3b82f6 0%, #312e81 48%, #09090b 100%); }
+    .theme-4 { background: radial-gradient(circle at 15% 25%, #eab308 0%, #c2410c 48%, #18181b 100%); }
+    .theme-5 { background: radial-gradient(circle at 85% 75%, #ec4899 0%, #7e22ce 48%, #111827 100%); }
+    .theme-6 { background: radial-gradient(circle at 50% 15%, #475569 0%, #1e1b4b 48%, #030712 100%); }
+    .theme-7 { background: radial-gradient(circle at 20% 20%, #06b6d4 0%, #4f46e5 48%, #09090b 100%); }
+    .theme-8 { background: radial-gradient(circle at 80% 20%, #a855f7 0%, #e11d48 48%, #0f172a 100%); }
+    .theme-9 { background: radial-gradient(circle at 50% 30%, #22c55e 0%, #0f766e 45%, #09090b 100%); }
+  </style>
+</head>
+<body class="flex items-center justify-center bg-[#050507]">
+
+  <!-- Mobile-first Story Frame -->
+  <main id="app-shell" class="relative w-full h-[100dvh] sm:w-[420px] sm:h-[850px] sm:max-h-[94dvh] sm:rounded-[34px] sm:border sm:border-white/15 sm:shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col transition-all duration-700 theme-0">
+
+    <!-- Noise + Chaotic Animated Background -->
+    <div class="pointer-events-none absolute inset-0 noise-overlay"></div>
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="blob-pulse absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/15 blur-3xl"></div>
+      <div class="blob-float absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-black/35 blur-3xl"></div>
+      <svg class="absolute top-16 right-4 w-24 h-24 opacity-20 spin-slow" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="42" stroke="white" stroke-width="2" stroke-dasharray="8 6"/>
+        <circle cx="50" cy="50" r="24" stroke="#fde047" stroke-width="2" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+
+    <!-- Top Progress Bar & Header + Music Pill -->
+    <header class="relative z-30 pt-3.5 px-4 pb-2 flex flex-col gap-2.5">
+      <div id="progress-bars" class="flex gap-1.5 w-full"></div>
+      <div class="flex items-center justify-between gap-2 text-xs font-semibold tracking-wide text-white/90">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/20 text-[10px] font-black shrink-0">WA</span>
+          <span class="truncate font-extrabold text-[11px] tracking-wider">BESTIE WRAPPED</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Music Toggle Pill -->
+          <button id="btn-music" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 border border-white/20 hover:bg-black/55 active:scale-95 transition text-[10px] font-bold">
+            <div id="eq-indicator" class="flex items-end gap-[2px] h-3.5">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <span id="music-label">Putar Lagu</span>
+          </button>
+          <span id="slide-counter" class="px-2 py-1 rounded-full bg-black/35 text-[10px] font-extrabold">1 / 10</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tap Navigation Zones (behind interactive buttons) -->
+    <div id="tap-prev" class="absolute inset-y-16 left-0 w-[28%] z-20 cursor-pointer" title="Tap untuk kembali"></div>
+    <div id="tap-next" class="absolute inset-y-16 right-0 w-[72%] z-20 cursor-pointer" title="Tap untuk lanjut"></div>
+
+    <!-- Slide Viewport -->
+    <section id="slide-container" class="relative z-10 flex-1 overflow-y-auto slide-scroll px-5 pt-1 pb-4 flex flex-col justify-between">
+      <!-- Dynamic Slide Content Rendered Here -->
+    </section>
+
+    <!-- Bottom Controls -->
+    <footer class="relative z-30 px-4 pb-5 pt-2 flex items-center justify-between gap-3 bg-gradient-to-t from-black/60 via-black/25 to-transparent">
+      <button id="btn-prev" type="button" class="flex items-center gap-1.5 px-4 py-2.5 rounded-full glass-dark text-xs font-bold text-white/90 hover:bg-white/20 active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Prev
+      </button>
+
+      <div id="track-caption" class="text-[10px] font-semibold text-white/70 text-center truncate max-w-[140px]">
+        🎵 Bestie Anthem
+      </div>
+
+      <button id="btn-next" type="button" class="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-black text-xs font-extrabold hover:bg-white/90 active:scale-95 transition shadow-lg">
+        <span id="btn-next-label">Lanjut</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white text-black text-xs font-bold shadow-xl opacity-0 translate-y-2 transition-all duration-300">
+      Tersalin!
+    </div>
+  </main>
+
+  <script>
+    // Grounded 2026 WhatsApp Chat Data (15 Okt - 1 Des 2026)
+    const STATS = {
+      period: "15 Okt – 1 Des 2026",
+      totalMessages: 2628,
+      activeDays: 25,
+      longestStreak: 15,
+      totalWords: 7428,
+      totalMedia: 703,
+      fa: {
+        name: "Fa 🔗",
+        messages: 1479,
+        pct: 56.3,
+        words: 4596,
+        avgWords: 4.08,
+        media: 303,
+        firstOfDay: 11,
+        starters4h: 16,
+        capsCount: 159,
+        ghost2h: 14,
+        ghost6h: 12,
+        maxRecordHours: 105.8,
+        maxRecordDays: 4.4,
+        avgReplyMin: 27.8,
+        maxBurst: 8,
+        avgBurst: 1.96,
+        bursts5plus: 23,
+        pings: 19,
+        sleepyMentions: 29,
+        swearingChaotic: 25,
+        checkIns: 43,
+        kabarSpesifik: 10,
+        topEmoji: "😭",
+        topEmojiCount: 112,
+        signatureWords: ["te (50x)", "mah (48x)", "nu (45x)", "teh (42x)", "sok (36x)", "ih (35x)", "mun (32x)", "ek (30x)", "pisan (25x)", "bisi (21x)"]
+      },
+      zd: {
+        name: "zdrm15",
+        messages: 1149,
+        pct: 43.7,
+        words: 2832,
+        avgWords: 3.97,
+        media: 400,
+        firstOfDay: 14,
+        starters4h: 21,
+        capsCount: 18,
+        ghost2h: 6,
+        ghost6h: 2,
+        maxRecordHours: 226.6,
+        maxRecordDays: 9.4,
+        avgReplyMin: 22.1,
+        maxBurst: 35,
+        avgBurst: 1.52,
+        bursts5plus: 11,
+        pings: 9,
+        sleepyMentions: 19,
+        swearingChaotic: 11,
+        checkIns: 66,
+        kabarSpesifik: 15,
+        topEmoji: "🤭",
+        topEmojiCount: 14,
+        signatureWords: ["mabar (28x)", "mah (28x)", "hp (21x)", "hooh (19x)", "da (18x)", "ngobrol (12x)", "siah (11x)", "iyaa (11x)", "gatau (11x)", "mandi (11x)"]
+      },
+      hourly: [69, 0, 0, 6, 27, 95, 75, 16, 55, 5, 26, 32, 10, 32, 54, 92, 278, 265, 209, 466, 509, 213, 92, 2]
+    };
+
+    // Track names per slide to match the mood
+    const SLIDE_TRACKS = [
+      "🎵 Bestie Anthem (Intro)",
+      "🎵 Counting Stars & Chats",
+      "🎵 Who Texts First Beat",
+      "🎵 20.00 WIB Midnight Vibe",
+      "🎵 Sunda Chaos Synth",
+      "🎵 Drama Queen Groove",
+      "🎵 Ghosting Lo-Fi Slowdown",
+      "🎵 Chaotic Energy Drop",
+      "🎵 Bestie Verdict Anthem",
+      "🎵 Forever Besties Outro"
+    ];
+
+    // --- Tone.js Synthesized Soundtrack Engine ---
+    let audioReady = false;
+    let isPlaying = false;
+    let isMutedByUser = false;
+    let chordLoop = null;
+    let beatLoop = null;
+    let arpLoop = null;
+    let chordSynth = null;
+    let kickSynth = null;
+    let hatSynth = null;
+    let arpSynth = null;
+    let sfxSynth = null;
+    let masterFilter = null;
+
+    const eqIndicator = document.getElementById("eq-indicator");
+    const musicLabel = document.getElementById("music-label");
+    const btnMusic = document.getElementById("btn-music");
+    const trackCaption = document.getElementById("track-caption");
+
+    function updateMusicUI() {
+      if (isPlaying) {
+        eqIndicator.classList.add("eq-playing");
+        musicLabel.textContent = "Lagu On";
+      } else {
+        eqIndicator.classList.remove("eq-playing");
+        musicLabel.textContent = audioReady ? "Mute" : "Putar Lagu";
+      }
+    }
+
+    async function initAndStartAudio() {
+      if (!window.Tone) return;
+      try {
+        await Tone.start();
+        if (!audioReady) {
+          masterFilter = new Tone.Filter(2600, "lowpass").toDestination();
+          const reverb = new Tone.Reverb({ decay: 1.6, wet: 0.25 }).connect(masterFilter);
+
+          chordSynth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.04, decay: 0.3, sustain: 0.45, release: 0.8 },
+            volume: -14
+          }).connect(reverb);
+
+          arpSynth = new Tone.Synth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.01, decay: 0.18, sustain: 0.1, release: 0.3 },
+            volume: -16
+          }).connect(reverb);
+
+          kickSynth = new Tone.MembraneSynth({
+            pitchDecay: 0.03,
+            octaves: 4,
+            envelope: { attack: 0.005, decay: 0.22, sustain: 0.0, release: 0.1 },
+            volume: -12
+          }).connect(masterFilter);
+
+          hatSynth = new Tone.NoiseSynth({
+            noise: { type: "white" },
+            envelope: { attack: 0.002, decay: 0.05, sustain: 0.0 },
+            volume: -24
+          }).connect(masterFilter);
+
+          sfxSynth = new Tone.Synth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.005, decay: 0.12, sustain: 0, release: 0.15 },
+            volume: -15
+          }).toDestination();
+
+          // Upbeat Bestie Synth-Pop Progression: Fmaj7 -> G6 -> Em7 -> Am7
+          const chords = [
+            ["F4", "A4", "C5", "E5"],
+            ["G4", "B4", "D5", "E5"],
+            ["E4", "G4", "B4", "D5"],
+            ["A4", "C5", "E5", "G5"]
+          ];
+          const arpNotes = [
+            "C5", "E5", "G5", "A5",
+            "D5", "G5", "B5", "E5",
+            "B4", "E5", "G5", "D5",
+            "E5", "A5", "C6", "G5"
+          ];
+
+          let chordStep = 0;
+          chordLoop = new Tone.Loop((time) => {
+            chordSynth.triggerAttackRelease(chords[chordStep % chords.length], "2n", time);
+            chordStep++;
+          }, "1m").start(0);
+
+          let beatStep = 0;
+          beatLoop = new Tone.Loop((time) => {
+            const s = beatStep % 4;
+            if (s === 0 || s === 2) {
+              kickSynth.triggerAttackRelease("C1", "8n", time);
+            }
+            if (s === 1 || s === 3) {
+              hatSynth.triggerAttackRelease("16n", time);
+            }
+            beatStep++;
+          }, "4n").start(0);
+
+          let arpStep = 0;
+          arpLoop = new Tone.Loop((time) => {
+            if (arpStep % 2 === 0 || currentSlide >= 7 || currentSlide === 0) {
+              arpSynth.triggerAttackRelease(arpNotes[arpStep % arpNotes.length], "16n", time);
+            }
+            arpStep++;
+          }, "8n").start(0);
+
+          Tone.Transport.bpm.value = 114;
+          audioReady = true;
+        }
+
+        if (!isMutedByUser && Tone.Transport.state !== "started") {
+          Tone.Transport.start();
+          isPlaying = true;
+          updateMusicUI();
+        }
+      } catch (e) {
+        // Fail gracefully if audio context blocked
+      }
+    }
+
+    function toggleMusic() {
+      if (!audioReady) {
+        isMutedByUser = false;
+        initAndStartAudio();
+        return;
+      }
+      if (isPlaying) {
+        Tone.Transport.pause();
+        isPlaying = false;
+        isMutedByUser = true;
+      } else {
+        Tone.Transport.start();
+        isPlaying = true;
+        isMutedByUser = false;
+      }
+      updateMusicUI();
+    }
+
+    function adaptMusicToSlide(index) {
+      if (!audioReady || !masterFilter) return;
+      try {
+        if (index === 6) {
+          // Ghosting Award: moody lo-fi filter & slightly slower
+          masterFilter.frequency.rampTo(850, 0.5);
+          Tone.Transport.bpm.rampTo(96, 0.5);
+        } else if (index === 3) {
+          // Midnight vibe: warm Rhodes
+          masterFilter.frequency.rampTo(1500, 0.5);
+          Tone.Transport.bpm.rampTo(108, 0.5);
+        } else {
+          // Bright upbeat bestie pop
+          masterFilter.frequency.rampTo(2800, 0.5);
+          Tone.Transport.bpm.rampTo(116, 0.5);
+        }
+        if (sfxSynth && isPlaying) {
+          const notes = ["C5", "D5", "E5", "G5", "A5", "C6"];
+          sfxSynth.triggerAttackRelease(notes[index % notes.length], "32n");
+        }
+      } catch (e) {}
+    }
+
+    btnMusic.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMusic();
+    });
+
+    const SLIDES = [
+      // 0: Cover Intro
+      () => `
+        <div class="my-auto flex flex-col gap-4 py-2">
+          <div class="anim-1 inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wider uppercase shadow-sm">
+            <span>⚡</span> Edisi Persahabatan 2026
+          </div>
+          <div class="anim-2">
+            <h1 class="font-display text-4xl sm:text-[42px] font-black leading-[1.04] tracking-tight">
+              WhatsApp<br/>Bestie<br/><span class="text-[#fde047]">Wrapped.</span>
+            </h1>
+          </div>
+          <p class="anim-3 text-sm text-white/85 leading-relaxed font-medium">
+            Dari <strong>15 Oktober</strong> pas baru nge-save kontak sampai <strong>1 Desember 2026</strong> — ini rekap chaos, mabar, ketiduran, dan obrolan random <strong>Fa 🔗</strong> bareng <strong>zdrm15</strong>.
+          </p>
+          <div class="anim-4 grid grid-cols-3 gap-2.5 pt-1">
+            <div class="glass-card rounded-2xl p-3 text-center">
+              <div class="text-xl font-black text-[#fde047]" data-count="2628">2.628</div>
+              <div class="text-[11px] text-white/75 font-semibold mt-0.5">Total Pesan</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+              <div class="text-xl font-black text-[#67e8f9]" data-count="25">25</div>
+              <div class="text-[11px] text-white/75 font-semibold mt-0.5">Hari Aktif</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+              <div class="text-xl font-black text-[#f9a8d4]" data-count="15">15</div>
+              <div class="text-[11px] text-white/75 font-semibold mt-0.5">Hari Streak</div>
+            </div>
+          </div>
+          <div class="anim-5 glass-dark rounded-2xl p-3.5 flex items-center gap-3">
+            <span class="text-2xl emoji-float">🎧</span>
+            <p class="text-xs text-white/85 leading-snug">
+              Tap layar kanan buat lanjut &amp; nyalain lagu otomatis. Siap-siap ketawa atau kena roast dikit!
+            </p>
+          </div>
+        </div>
+      `,
+
+      // 1: Our 2026 in Numbers
+      () => `
+        <div class="flex flex-col gap-3.5 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#6ee7b7]">Slide 01 • Volume Chat</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">Our 2026 in Numbers</h2>
+          </div>
+
+          <div class="anim-2 glass-card rounded-3xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-white/75">Total Pesan Terkirim</div>
+              <div class="font-display text-4xl font-black text-[#fde047] tracking-tight" data-count="2628">2.628</div>
+              <div class="text-[11px] text-white/75 mt-0.5">7.428 kata &amp; 703 media/stiker</div>
+            </div>
+            <div class="w-24 h-24 relative shrink-0">
+              <canvas id="chart-contrib"></canvas>
+            </div>
+          </div>
+
+          <div class="anim-3 glass-card rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-white/80">Kontribusi Chat</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#34d399]/25 text-[#6ee7b7] text-[11px] font-bold">🏆 Fa 🔗 Juara Bacot</span>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Fa 🔗</span>
+                <span><span data-count="1479">1.479</span> pesan (56,3%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-black/35 overflow-hidden">
+                <div class="bar-fill h-full rounded-full bg-gradient-to-r from-[#34d399] to-[#a7f3d0]" style="width: 56.3%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>zdrm15</span>
+                <span><span data-count="1149">1.149</span> pesan (43,7%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-black/35 overflow-hidden">
+                <div class="bar-fill h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-[#bae6fd]" style="width: 43.7%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-4 grid grid-cols-2 gap-2.5">
+            <div class="glass-dark rounded-2xl p-3">
+              <div class="text-[11px] text-white/70 font-semibold">Total Kata Diketik</div>
+              <div class="text-lg font-black text-white mt-0.5"><span data-count="4596">4.596</span> <span class="text-xs font-semibold text-[#6ee7b7]">Fa</span></div>
+              <div class="text-xs font-bold text-white/75"><span data-count="2832">2.832</span> <span class="font-medium text-white/60">zdrm15</span></div>
+            </div>
+            <div class="glass-dark rounded-2xl p-3">
+              <div class="text-[11px] text-white/70 font-semibold">Kirim Media / Stiker</div>
+              <div class="text-lg font-black text-white mt-0.5"><span data-count="400">400</span> <span class="text-xs font-semibold text-[#7dd3fc]">zdrm15</span></div>
+              <div class="text-xs font-bold text-white/75"><span data-count="303">303</span> <span class="font-medium text-white/60">Fa 🔗</span></div>
+            </div>
+          </div>
+
+          <p class="anim-5 text-xs text-white/80 italic text-center px-2">
+            "Fa 🔗 menang di jumlah chat &amp; kata, tapi zdrm15 menang telak urusan nyepam stiker &amp; media!"
+          </p>
+        </div>
+      `,
+
+      // 2: Who Texts First?
+      () => `
+        <div class="flex flex-col gap-3.5 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#fed7aa]">Slide 02 • Si Paling Inisiatif</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">Who Texts First?</h2>
+          </div>
+
+          <div class="anim-2 glass-card rounded-3xl p-5 text-center">
+            <div class="text-xs font-bold uppercase tracking-widest text-white/75">Pembuka Obrolan Terrajin</div>
+            <div class="font-display text-4xl font-black text-[#fde047] mt-1">zdrm15</div>
+            <div class="text-xs text-white/85 mt-1">Paling sering nge-ping duluan biar chat nggak sepi!</div>
+          </div>
+
+          <div class="anim-3 glass-card rounded-2xl p-4 flex flex-col gap-3.5">
+            <div>
+              <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                <span>☀️ Chat Pertama di Hari Itu (25 Hari)</span>
+              </div>
+              <div class="flex h-8 rounded-xl overflow-hidden font-extrabold text-xs">
+                <div class="bg-[#fde047] text-black flex items-center justify-center" style="width: 56%">zdrm15 • 14h (56%)</div>
+                <div class="bg-white/25 text-white flex items-center justify-center" style="width: 44%">Fa • 11h (44%)</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                <span>🔄 Buka Sesi Baru (Setelah Jeda ≥ 4 Jam)</span>
+              </div>
+              <div class="flex h-8 rounded-xl overflow-hidden font-extrabold text-xs">
+                <div class="bg-[#fb923c] text-black flex items-center justify-center" style="width: 56.8%">zdrm15 • 21x (56,8%)</div>
+                <div class="bg-white/25 text-white flex items-center justify-center" style="width: 43.2%">Fa • 16x (43,2%)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-4 glass-dark rounded-2xl p-4 flex items-center gap-3.5">
+            <div class="text-3xl emoji-float">👋</div>
+            <div class="text-xs text-white/85 leading-relaxed">
+              Dari <strong>37 sesi obrolan</strong> sepanjang 2026, <strong>zdrm15</strong> buka obrolan 21 kali. Entah nanya udah pulang belum, ngajak mabar, atau sekadar bilang <em>"morning"</em> jam 5 pagi!
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 3: Peak Bestie Hours
+      () => `
+        <div class="flex flex-col gap-3 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#93c5fd]">Slide 03 • Jam Rawan</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">Peak Bestie Hours</h2>
+          </div>
+
+          <div class="anim-2 glass-card rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-white/85">Aktivitas Chat per Jam (WIB)</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#fde047] text-black text-[10px] font-extrabold">🔥 Peak: 20.00 WIB</span>
+            </div>
+            <div class="relative h-40 w-full">
+              <canvas id="chart-hours"></canvas>
+            </div>
+          </div>
+
+          <div class="anim-3 grid grid-cols-2 gap-2.5">
+            <div class="glass-card rounded-2xl p-3">
+              <div class="text-[11px] text-white/75 font-semibold">Jam Paling Rame</div>
+              <div class="text-xl font-black text-[#fde047] mt-0.5">20.00–20.59</div>
+              <div class="text-[11px] text-white/80"><span data-count="509">509</span> pesan (19,4% total)</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3">
+              <div class="text-[11px] text-white/75 font-semibold">Hari Paling Aktif</div>
+              <div class="text-xl font-black text-[#93c5fd] mt-0.5">Jumat</div>
+              <div class="text-[11px] text-white/80"><span data-count="900">900</span> pesan (34,2% total)</div>
+            </div>
+          </div>
+
+          <div class="anim-4 glass-dark rounded-2xl p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#f9a8d4]">📅 Tanggal Paling Pecah</span>
+              <span class="text-xs font-black text-white">16 Okt 2026 • 792 pesan</span>
+            </div>
+            <div class="flex items-center justify-between border-t border-white/10 pt-2">
+              <span class="text-xs font-bold text-[#c4b5fd]">🌙 Rekor Begadang / Dini Hari</span>
+              <span class="text-xs font-black text-white">03.13 &amp; 04.59 WIB</span>
+            </div>
+            <p class="text-[11px] text-white/75 leading-snug">
+              Total <strong>196 pesan</strong> dikirim antara jam 22.00–04.59 WIB (102 di antaranya lewat tengah malam!). Katanya ngantuk, tapi jempol tetap jalan.
+            </p>
+          </div>
+        </div>
+      `,
+
+      // 4: Our Signature Words
+      () => `
+        <div class="flex flex-col gap-3 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#fde047]">Slide 04 • Kamus Bestie</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">Our Signature Words</h2>
+          </div>
+
+          <div class="anim-2 glass-card rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-black">Fa 🔗 <span class="text-xs font-semibold text-white/75">— Sunda + Chaos</span></span>
+              <span class="px-2 py-0.5 rounded-full bg-red-500/30 border border-red-300/40 text-[10px] font-extrabold">🔊 159x CAPS LOCK</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${STATS.fa.signatureWords.slice(0, 8).map(w => `<span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">${w}</span>`).join('')}
+            </div>
+            <p class="text-[11px] text-white/80 mt-2">
+              Hobi manjangin huruf (90x) kayak <em>"iyaaa"</em> / <em>"capeee"</em> &amp; ngegas pake huruf besar hampir <strong>9x lebih sering</strong> dari zdrm15!
+            </p>
+          </div>
+
+          <div class="anim-3 glass-card rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-black">zdrm15 <span class="text-xs font-semibold text-white/75">— Anak Mabar</span></span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-400/25 border border-sky-200/40 text-[10px] font-extrabold">🎮 28x "mabar"</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${STATS.zd.signatureWords.slice(0, 8).map(w => `<span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">${w}</span>`).join('')}
+            </div>
+            <p class="text-[11px] text-white/80 mt-2">
+              Ciri khas: <em>"hooh"</em> (19x), ngajak <em>"ngobrol"</em> (12x), dan huruf buntut panjang (81x) biar kesannya santai &amp; ramah.
+            </p>
+          </div>
+
+          <div class="anim-4 glass-dark rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold text-[#fde047]">🗣️ Bahasa Pemersatu Bangsa: Sunda Casual</div>
+            <div class="text-xs text-white/80 mt-0.5">
+              Kata wajib berdua: <strong>mah</strong> (76x) • <strong>na</strong> (83x) • <strong>teh</strong> (58x) • <strong>nu</strong> (56x) • <strong>mun</strong> (45x)
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 5: Emoji Personality
+      () => `
+        <div class="flex flex-col gap-3.5 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#f9a8d4]">Slide 05 • Vibe Check</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">Emoji Personality</h2>
+          </div>
+
+          <div class="anim-2 glass-card rounded-3xl p-4 text-center">
+            <div class="text-5xl mb-1.5 emoji-float inline-block">😭 + 🤭</div>
+            <div class="text-sm font-black text-[#fde047]">Emoji Resmi Persahabatan Kalian</div>
+            <p class="text-xs text-white/85 mt-1 leading-relaxed">
+              Total emoji <strong>😭</strong> muncul <strong data-count="120">120</strong><strong> kali</strong> sepanjang chat! Bukan sedih beneran, tapi nangis ketawa, panik tugas, atau drama kehabisan kuota.
+            </p>
+          </div>
+
+          <div class="anim-3 grid grid-cols-2 gap-3">
+            <div class="glass-card rounded-2xl p-3.5 flex flex-col items-center text-center">
+              <div class="text-xs font-bold text-white/75 mb-1">Fa 🔗</div>
+              <div class="text-4xl mb-1">😭</div>
+              <div class="text-sm font-black text-[#f9a8d4]"><span data-count="112">112</span> kali</div>
+              <div class="text-[11px] text-white/75 mt-1 mb-2">Drama &amp; Chaos Queen</div>
+              <div class="flex gap-1.5 text-sm bg-black/25 px-2.5 py-1 rounded-full">
+                <span>😎 7</span><span>😘 6</span><span>🥹 3</span>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3.5 flex flex-col items-center text-center">
+              <div class="text-xs font-bold text-white/75 mb-1">zdrm15</div>
+              <div class="text-4xl mb-1">🤭</div>
+              <div class="text-sm font-black text-[#a5f3fc]"><span data-count="14">14</span> kali</div>
+              <div class="text-[11px] text-white/75 mt-1 mb-2">Kalem Tapi Julid Tipis</div>
+              <div class="flex gap-1.5 text-sm bg-black/25 px-2.5 py-1 rounded-full">
+                <span>😭 8</span><span>😌 5</span><span>🗿 1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-4 glass-dark rounded-2xl p-3 text-center text-xs text-white/80">
+            Satu orang panik heboh pake <strong>😭</strong>, satunya cuma nyengir kalem pake <strong>🤭</strong> &amp; <strong>😌</strong>. Definisi bestie yang saling melengkapi!
+          </div>
+        </div>
+      `,
+
+      // 6: The Ghosting Award
+      () => `
+        <div class="flex flex-col gap-3.5 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#cbd5e1]">Slide 06 • Menghilang Tanpa Jejak</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">The Ghosting Award</h2>
+          </div>
+
+          <div class="anim-2 glass-card rounded-3xl p-4 border border-white/25 text-center">
+            <div class="text-4xl mb-1 emoji-float inline-block">👻</div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-white/70">Rekor Menghilang Paling Lama</div>
+            <div class="font-display text-4xl font-black text-[#fde047] mt-1">9,4 Hari</div>
+            <div class="text-xs font-bold text-white/90 mt-0.5">(226,6 Jam!)</div>
+            <p class="text-[11px] text-white/75 mt-1.5">
+              Dipegang oleh <strong>zdrm15</strong> (2 Nov → baru nongol lagi 12 Nov). Terus dibalas <strong>Fa 🔗</strong> yang ikutan ngilang <strong>4,4 hari</strong> (105,8 jam)!
+            </p>
+          </div>
+
+          <div class="anim-3 glass-card rounded-2xl p-4 flex flex-col gap-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-white/80">Siapa yang Paling Sering Ninggalin Chat?</div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">Fa 🔗 (jeda ≥ 2 jam)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/30 text-rose-200 font-black">14 kali (12x ≥ 6 jam)</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">zdrm15 (jeda ≥ 2 jam)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 font-black">6 kali (2x ≥ 6 jam)</span>
+            </div>
+          </div>
+
+          <div class="anim-4 grid grid-cols-2 gap-2.5">
+            <div class="glass-dark rounded-2xl p-3 text-center">
+              <div class="text-[11px] text-white/70">Rata-rata Balas zdrm15</div>
+              <div class="text-lg font-black text-[#6ee7b7]">22,1 mnt</div>
+            </div>
+            <div class="glass-dark rounded-2xl p-3 text-center">
+              <div class="text-[11px] text-white/70">Rata-rata Balas Fa 🔗</div>
+              <div class="text-lg font-black text-[#f9a8d4]">27,8 mnt</div>
+            </div>
+          </div>
+
+          <p class="anim-5 text-[11px] text-white/75 text-center italic">
+            Median balas kalian sama-sama &lt; 1 menit pas lagi online—tapi kalau udah ketiduran atau sibuk, hilang ditelan bumi!
+          </p>
+        </div>
+      `,
+
+      // 7: Bestie Personality Stats
+      () => `
+        <div class="flex flex-col gap-2.5 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#67e8f9]">Slide 07 • Gelar Kehormatan</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">Bestie Personality</h2>
+          </div>
+
+          <div class="anim-2 grid grid-cols-1 gap-2.5">
+            <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-[#fde047]">🗣️ Paling Cerewet (Yap Queen)</div>
+                <div class="text-xs text-white/85">61,9% dari total kata di chat (4.596 kata)</div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-white text-black text-xs font-black">Fa 🔗</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-[#67e8f9]">💥 Raja Spam Chat Beruntun</div>
+                <div class="text-xs text-white/85">Rekor 35 pesan berturut-turut tanpa putus!</div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-white text-black text-xs font-black">zdrm15</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-[#f9a8d4]">📢 Paling Chaotic &amp; Tanpa Konteks</div>
+                <div class="text-xs text-white/85">159x CAPS LOCK &amp; 19x nge-ping "p/oy" doang</div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-white text-black text-xs font-black">Fa 🔗</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-[#c4b5fd]">😴 Duta Ketiduran &amp; Ngantuk</div>
+                <div class="text-xs text-white/85">29x bahas ketiduran/ngantuk (vs 19x)</div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-white text-black text-xs font-black">Fa 🔗</span>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-[#6ee7b7]">🎮 Kepala Suku Mabar</div>
+                <div class="text-xs text-white/85">50x pesan ngajak mabar/game (vs 33x)</div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-white text-black text-xs font-black">zdrm15</span>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 8: Final Bestie Verdict
+      () => `
+        <div class="flex flex-col gap-3 py-1">
+          <div class="anim-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#fda4af]">Slide 08 • Keputusan Hakim</span>
+            <h2 class="font-display text-3xl font-black leading-tight mt-0.5">Final Bestie Verdict</h2>
+          </div>
+
+          <div class="anim-2 grid grid-cols-3 gap-2">
+            <div class="glass-card rounded-2xl p-2.5 text-center">
+              <div class="text-lg">🚀</div>
+              <div class="text-[10px] text-white/75 font-semibold">Mulai Obrolan</div>
+              <div class="text-xs font-black text-[#fde047] mt-0.5">zdrm15</div>
+              <div class="text-[10px] text-white/70">56,8% sesi</div>
+            </div>
+            <div class="glass-card rounded-2xl p-2.5 text-center">
+              <div class="text-lg">🫶</div>
+              <div class="text-[10px] text-white/75 font-semibold">Cari Kabar</div>
+              <div class="text-xs font-black text-[#67e8f9] mt-0.5">zdrm15</div>
+              <div class="text-[10px] text-white/70">66x check-in</div>
+            </div>
+            <div class="glass-card rounded-2xl p-2.5 text-center">
+              <div class="text-lg">🔥</div>
+              <div class="text-[10px] text-white/75 font-semibold">Ramein Chat</div>
+              <div class="text-xs font-black text-[#f9a8d4] mt-0.5">Fa 🔗</div>
+              <div class="text-[10px] text-white/70">56,3% pesan</div>
+            </div>
+          </div>
+
+          <div class="anim-3 glass-card rounded-2xl p-4 flex flex-col gap-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#fde047]">⚖️ Vonis Persahabatan 2026</div>
+            <p class="text-xs text-white/90 leading-relaxed">
+              <strong>zdrm15</strong> resmi jadi <em>The Initiator &amp; Check-in Officer</em> — paling rajin nyapa duluan, nanyain udah pulang apa belum, dan ngajak mabar (walau pernah ngilang 9,4 hari tanpa kabar 😭).
+            </p>
+            <p class="text-xs text-white/90 leading-relaxed">
+              <strong>Fa 🔗</strong> adalah <em>The Chaos Engine</em> — sekali muncul langsung ngeramein chat pake 159x CAPS LOCK dan ratusan 😭 (walau hobi banget ketiduran di tengah obrolan!).
+            </p>
+          </div>
+
+          <div class="anim-4 glass-dark rounded-2xl p-3 text-center text-xs font-semibold text-white/85">
+            Kesimpulan: Satu tukang mulai, satu tukang bikin rame. Tanpa salah satu, room chat ini bakal mati gaya!
+          </div>
+        </div>
+      `,
+
+      // 9: Closing Slide
+      () => `
+        <div class="my-auto flex flex-col items-center text-center gap-4 py-4">
+          <div class="anim-1 w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl shadow-lg emoji-float">
+            🤝
+          </div>
+          <div class="anim-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#6ee7b7]">Terima Kasih, Bestie</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-black leading-tight mt-1">
+              2.628 Pesan,<br/>Sejuta Chaos.
+            </h2>
+          </div>
+          <p class="anim-3 text-sm text-white/85 leading-relaxed max-w-[320px]">
+            Persahabatan terbaik bukan yang chat-nya rapi dan selalu fast-respon, tapi yang walaupun ketiduran, ngilang berhari-hari, atau cuma nge-ping <em>"p"</em>—pas balik tetep nyambung kayak nggak pernah ada jeda.
+          </p>
+          <div class="anim-4 glass-card rounded-2xl p-3.5 w-full text-xs font-bold text-[#fde047]">
+            ✨ Sampai ketemu di drama, mabar, dan obrolan jam 8 malam berikutnya di 2027!
+          </div>
+          <div class="anim-5 flex gap-2.5 w-full pt-1 relative z-40">
+            <button id="btn-replay" type="button" class="flex-1 py-3 rounded-2xl glass-dark text-xs font-extrabold hover:bg-white/20 active:scale-95 transition">
+              🔄 Putar Ulang
+            </button>
+            <button id="btn-share" type="button" class="flex-1 py-3 rounded-2xl bg-white text-black text-xs font-extrabold hover:bg-white/90 active:scale-95 transition shadow-lg">
+              📋 Salin Ringkasan
+            </button>
+          </div>
+        </div>
+      `
+    ];
+
+    let currentSlide = 0;
+    let activeCharts = [];
+    let countTimers = [];
+
+    const appShell = document.getElementById("app-shell");
+    const slideContainer = document.getElementById("slide-container");
+    const progressBars = document.getElementById("progress-bars");
+    const slideCounter = document.getElementById("slide-counter");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnNextLabel = document.getElementById("btn-next-label");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2200);
+    }
+
+    function destroyCharts() {
+      activeCharts.forEach(ch => {
+        try { ch.destroy(); } catch (e) {}
+      });
+      activeCharts = [];
+      countTimers.forEach(id => cancelAnimationFrame(id));
+      countTimers = [];
+    }
+
+    function runCountUps() {
+      const els = slideContainer.querySelectorAll("[data-count]");
+      els.forEach(el => {
+        const target = Number(el.dataset.count);
+        if (isNaN(target)) return;
+        const duration = 650;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(eased * target);
+          el.textContent = val.toLocaleString("id-ID");
+          if (p < 1) {
+            countTimers.push(requestAnimationFrame(step));
+          }
+        };
+        countTimers.push(requestAnimationFrame(step));
+      });
+    }
+
+    function renderProgress() {
+      progressBars.innerHTML = SLIDES.map((_, i) => {
+        const filled = i < currentSlide ? "w-full bg-white" : i === currentSlide ? "w-full bg-[#fde047]" : "w-0 bg-white";
+        return `
+          <button type="button" data-goto="${i}" aria-label="Slide ${i + 1}" class="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer hover:bg-white/40 transition">
+            <div class="h-full rounded-full transition-all duration-300 ${filled}"></div>
+          </button>
+        `;
+      }).join("");
+
+      progressBars.querySelectorAll("button[data-goto]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          initAndStartAudio();
+          goToSlide(Number(btn.dataset.goto));
+        });
+      });
+    }
+
+    function initSlideCharts(index) {
+      if (index === 1) {
+        const ctx = document.getElementById("chart-contrib");
+        if (ctx && window.Chart) {
+          activeCharts.push(new Chart(ctx, {
+            type: "doughnut",
+            data: {
+              labels: ["Fa 🔗", "zdrm15"],
+              datasets: [{
+                data: [1479, 1149],
+                backgroundColor: ["#34d399", "#38bdf8"],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: "66%",
+              plugins: { legend: { display: false }, tooltip: { enabled: true } }
+            }
+          }));
+        }
+      } else if (index === 3) {
+        const ctx = document.getElementById("chart-hours");
+        if (ctx && window.Chart) {
+          const labels = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0"));
+          const bgColors = STATS.hourly.map((_, h) => h === 20 ? "#fde047" : (h === 19 || h === 21 ? "#60a5fa" : "rgba(255,255,255,0.35)"));
+          activeCharts.push(new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels,
+              datasets: [{
+                data: STATS.hourly,
+                backgroundColor: bgColors,
+                borderRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: "rgba(255,255,255,0.7)", font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 }
+                },
+                y: {
+                  grid: { color: "rgba(255,255,255,0.08)" },
+                  ticks: { color: "rgba(255,255,255,0.6)", font: { size: 9 }, maxTicksLimit: 4 }
+                }
+              }
+            }
+          }));
+        }
+      }
+    }
+
+    function bindClosingButtons() {
+      const replayBtn = document.getElementById("btn-replay");
+      const shareBtn = document.getElementById("btn-share");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(0);
+        });
+      }
+      if (shareBtn) {
+        shareBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const summary = [
+            "✨ WhatsApp Bestie Wrapped 2026 (Fa 🔗 & zdrm15) ✨",
+            "💬 Total Pesan: 2.628 (Fa 56,3% vs zdrm15 43,7%)",
+            "🚀 Pembuka Obrolan Terrajin: zdrm15 (56,8% sesi)",
+            "🔥 Jam Paling Rame: 20.00 WIB (509 pesan) • Hari Teraktif: Jumat (900 pesan)",
+            "😭 Emoji Persahabatan: 😭 (120x) + 🤭 (16x)",
+            "👻 Rekor Ngilang: 9,4 hari (zdrm15) & 14x ninggalin chat ≥2 jam (Fa 🔗)",
+            "⚖️ Verdict: zdrm15 = The Initiator | Fa 🔗 = The Chaos Engine!"
+          ].join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).then(() => showToast("Ringkasan tersalin! Siap pamer ke bestie 🔥")).catch(() => fallbackCopy(summary));
+          } else {
+            fallbackCopy(summary);
+          }
+        });
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ringkasan tersalin! Siap pamer ke bestie 🔥");
+      } catch (err) {
+        showToast("Gagal menyalin teks.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= SLIDES.length) return;
+      currentSlide = index;
+      destroyCharts();
+
+      for (let i = 0; i < SLIDES.length; i++) {
+        appShell.classList.remove(`theme-${i}`);
+      }
+      appShell.classList.add(`theme-${currentSlide}`);
+
+      slideContainer.classList.remove("slide-active");
+      slideContainer.innerHTML = SLIDES[currentSlide]();
+      slideContainer.scrollTop = 0;
+      void slideContainer.offsetWidth;
+      slideContainer.classList.add("slide-active");
+
+      slideCounter.textContent = `${currentSlide + 1} / ${SLIDES.length}`;
+      trackCaption.textContent = SLIDE_TRACKS[currentSlide] || "🎵 Bestie Anthem";
+      btnPrev.disabled = currentSlide === 0;
+      btnNext.disabled = currentSlide === SLIDES.length - 1;
+      btnNextLabel.textContent = currentSlide === SLIDES.length - 2 ? "Penutup" : currentSlide === SLIDES.length - 1 ? "Selesai" : "Lanjut";
+
+      renderProgress();
+      initSlideCharts(currentSlide);
+      runCountUps();
+      bindClosingButtons();
+      adaptMusicToSlide(currentSlide);
+
+      if (currentSlide === SLIDES.length - 1 && window.confetti) {
+        try {
+          confetti({ particleCount: 85, spread: 72, origin: { y: 0.65 } });
+        } catch (e) {}
+      }
+    }
+
+    // Tap & button navigation (starts audio on first interaction)
+    document.getElementById("tap-prev").addEventListener("click", () => {
+      initAndStartAudio();
+      goToSlide(currentSlide - 1);
+    });
+    document.getElementById("tap-next").addEventListener("click", () => {
+      initAndStartAudio();
+      goToSlide(currentSlide + 1);
+    });
+    btnPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      initAndStartAudio();
+      goToSlide(currentSlide - 1);
+    });
+    btnNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      initAndStartAudio();
+      goToSlide(currentSlide + 1);
+    });
+
+    // Mobile Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    appShell.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    appShell.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        initAndStartAudio();
+        if (dx < 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        initAndStartAudio();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        initAndStartAudio();
+        goToSlide(currentSlide - 1);
+      }
+    });
+
+    // Init first slide
+    goToSlide(0);
+  </script>
+</body>
+</html>
